@@ -1,0 +1,4 @@
+// Dokunma alanlarını resimlerin üstüne çizer: node arac/alanlar.js out.png
+const fs = require('fs'), M = require('./muayene.js'), { levha } = require('./png.js'), src = fs.readFileSync(__dirname + '/../www/ui.js', 'utf8'), m = src.match(/const Z = (\{[\s\S]*?\n  \});/), Z = eval('(' + m[1] + ')'), L = [];
+for (const k in Z) for (const t in Z[k]) { const im = (k === 'el' ? M.el : M.agiz)(t), vb = k === 'el' ? [30, 74, 340, 326] : [0, 0, 400, 400], s = im.w / vb[2]; for (const [x, y, r] of Z[k][t]) for (let a = 0; a < 6.283; a += .01) { const X = Math.round((x - vb[0] + Math.cos(a) * r) * s), Y = Math.round((y - vb[1] + Math.sin(a) * r) * s); if (X >= 0 && Y >= 0 && X < im.w && Y < im.h) im.px.set([60, 255, 90, 255], (Y * im.w + X) * 4); } L.push(im); }
+fs.writeFileSync(process.argv[2], levha(L, 5, 2));
